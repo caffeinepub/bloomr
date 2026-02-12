@@ -1,0 +1,22 @@
+{
+  "backend/main.mo": "Motoko actor handling user profiles, access control, and chat room management with permission checks and storage maps.",
+  "feature_evidence.json": "Feature evidence report mapping product features to affected frontend files, components, and test IDs.",
+  "frontend-file-summaries.txt": "Prewritten descriptions summarizing various frontend components and styling files.",
+  "frontend/index.css": "Global OKLCH theme variables and themed background layers defining the warm wave visual system for light and dark modes.",
+  "frontend/index.html": "HTML entry point mounting the React app via root div and loading main.tsx.",
+  "frontend/src/App.tsx": "Top-level app logic handling auth flow, profile loading, and routing to onboarding, matching, or chat room pages.",
+  "frontend/src/components/AppLayout.tsx": "Shared layout wrapper applying themed background and authenticated footer metadata.",
+  "frontend/src/components/InactivityPrompt.tsx": "Alert dialog prompting users to join a new room or redirect after long inactivity.",
+  "frontend/src/components/MessageList.tsx": "Renders chat messages with themed avatars, AI labels, timestamps, and styled message bubbles.",
+  "frontend/src/hooks/useActor.ts": "Creates and caches an authenticated or anonymous backend actor and refreshes dependent queries when the identity changes.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Manages Internet Identity authentication state, exposes login/logout, and provides the identity to the app.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for fetching and mutating user profiles, chat rooms, and messages via the backend actor.",
+  "frontend/src/index.css": "Imports global CSS styles.",
+  "frontend/src/main.tsx": "Bootstraps the app with React, QueryClient, and InternetIdentityProvider.",
+  "frontend/src/pages/ChatRoomPage.tsx": "Displays a chat room, handles sending messages, scrolling, and logout, and shows loading/error states.",
+  "frontend/src/pages/MatchingPage.tsx": "Shows active rooms or a matching UI and redirects users into their most recent chat room.",
+  "frontend/src/pages/OnboardingPage.tsx": "Collects user profile data, validates input, computes an experience score, and saves the profile.",
+  "frontend/src/utils/urlParams.ts": "Provides helpers to read URL parameters (including hash-based), store and retrieve them from sessionStorage, and clear them from the URL hash.",
+  "frontend/tailwind.config.js": "Tailwind configuration extending colors, fonts, shadows, animations, and container settings with custom design tokens and plugins.",
+  "project_state.json": "Describes the project’s current feature set, architecture notes, required images, and versioned feature requirements for onboarding, matching, chat rooms, AI prompts, and inactivity handling."
+}

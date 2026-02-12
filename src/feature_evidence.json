@@ -1,0 +1,88 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-and-apply-a-global-visual-theme-based-on-the-uploaded-image-whatsapp-image-2026-01-11-at-5-02-17-pm-jpeg-soft-warm-sunrise-gradient-with-layered-wave-shapes-and-apply-it-consistently-across-onboarding-matching-chat-room-message-list-and-inactivity-prompt-ui",
+      "featureTitle": "Create and apply a global visual theme based on the uploaded image \"WhatsApp Image 2026-01-11 at 5.02.17 PM.jpeg\" (soft warm sunrise gradient with layered wave shapes), and apply it consistently across onboarding, matching, chat room, message list, and inactivity prompt UI.",
+      "files": [
+        "frontend/src/components/InactivityPrompt.tsx",
+        "frontend/src/components/MessageList.tsx",
+        "frontend/src/pages/ChatRoomPage.tsx",
+        "frontend/src/pages/MatchingPage.tsx",
+        "frontend/src/pages/OnboardingPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-the-design-tokens-css-variables-and-tailwind-theme-usage-so-that-primary-secondary-accent-muted-background-card-border-ring-colors-align-with-the-uploaded-theme-and-ensure-both-light-and-dark-modes-remain-readable-and-accessible",
+      "featureTitle": "Update the design tokens (CSS variables) and Tailwind theme usage so that primary/secondary/accent/muted/background/card/border/ring colors align with the uploaded theme, and ensure both light and dark modes remain readable and accessible.",
+      "files": [
+        "frontend/index.css",
+        "frontend/src/App.tsx",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-reusable-themed-background-treatment-e-g-full-page-gradient-wave-background-at-the-layout-level-so-all-pages-inherit-it-and-adjust-content-surfaces-cards-chat-container-header-footer-to-sit-legibly-on-top-e-g-subtle-translucency-blur-or-softened-solid-surfaces",
+      "featureTitle": "Add a reusable themed background treatment (e.g., full-page gradient/wave background) at the layout level so all pages inherit it, and adjust content surfaces (cards, chat container, header/footer) to sit legibly on top (e.g., subtle translucency/blur or softened solid surfaces).",
+      "files": [
+        "frontend/index.css",
+        "frontend/src/components/AppLayout.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-integrate-generated-theme-image-assets-as-static-files-under-frontend-public-assets-generated-and-use-them-in-the-ui-where-appropriate-e-g-as-a-non-distracting-background-image-layer",
+      "featureTitle": "Integrate generated theme image assets as static files under frontend/public/assets/generated and use them in the UI where appropriate (e.g., as a non-distracting background image layer).",
+      "files": [
+        "frontend/src/components/AppLayout.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

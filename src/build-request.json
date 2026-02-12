@@ -1,0 +1,96 @@
+{
+  "kind": "build_request",
+  "title": "Apply uploaded warm wave gradient theme across the entire app UI",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-7",
+      "text": "Create and apply a global visual theme based on the uploaded image \"WhatsApp Image 2026-01-11 at 5.02.17 PM.jpeg\" (soft warm sunrise gradient with layered wave shapes), and apply it consistently across onboarding, matching, chat room, message list, and inactivity prompt UI.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "implement this as theme throughout"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The app background and overall palette visually match the uploaded image style (warm cream/orange highlights with cool blue wave accents), without introducing a different unrelated color scheme.",
+        "OnboardingPage, MatchingPage, ChatRoomPage, MessageList, and InactivityPrompt all reflect the same theme via consistent colors, surfaces, and typography.",
+        "No user-facing text is changed to a non-English language."
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Update the design tokens (CSS variables) and Tailwind theme usage so that primary/secondary/accent/muted/background/card/border/ring colors align with the uploaded theme, and ensure both light and dark modes remain readable and accessible.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "implement this as theme throughout"
+        ]
+      },
+      "acceptanceCriteria": [
+        "In light mode, background/surfaces feel warm and airy; primary/accent colors reflect the warm/cool palette from the uploaded image.",
+        "In dark mode, text contrast remains readable and the palette is adapted (not simply inverted) while retaining the same brand feel.",
+        "Buttons, inputs, cards, alerts, and badges use the updated tokens (no obvious leftover default/purple-first palette clashes)."
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Add a reusable themed background treatment (e.g., full-page gradient/wave background) at the layout level so all pages inherit it, and adjust content surfaces (cards, chat container, header/footer) to sit legibly on top (e.g., subtle translucency/blur or softened solid surfaces).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "implement this as theme throughout"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All routes/pages share the same background treatment without needing per-page duplication.",
+        "Foreground content (forms, chat messages, dialogs) remains clearly legible on top of the themed background at common viewport sizes.",
+        "No changes are made to the immutable hook/component files listed in SYSTEM_CONTEXT."
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Integrate generated theme image assets as static files under frontend/public/assets/generated and use them in the UI where appropriate (e.g., as a non-distracting background image layer).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "implement this as theme throughout"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Generated images are placed in frontend/public/assets/generated and are referenced directly by the frontend (not served via the backend).",
+        "The background image usage does not noticeably degrade UI performance (no janky scrolling in the chat view)."
+      ]
+    }
+  ],
+  "constraints": [
+    "Respect the single-actor backend architecture; no backend changes are required for this theme request.",
+    "Do not edit files under frontend/src/components/ui (Shadcn components must be composed, not modified).",
+    "Do not edit any paths listed in frontend.immutablePaths in SYSTEM_CONTEXT.",
+    "Keep all user-facing text in English."
+  ],
+  "nonGoals": [
+    "Adding new onboarding fields, matching logic changes, or chat behavior changes.",
+    "Adding third-party design systems or CSS frameworks beyond Tailwind/Shadcn already in use.",
+    "Reworking routing/authentication/Internet Identity integration."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Soft warm sunrise gradient with layered wave shapes background, inspired by the uploaded reference image (theme-bg-waves.dim_1920x1080.png)",
+      "Subtle wave texture overlay (transparent PNG) for optional layering (theme-wave-overlay.dim_1920x1080.png)"
+    ],
+    "edits": []
+  }
+}

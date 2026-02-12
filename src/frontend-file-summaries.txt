@@ -1,0 +1,13 @@
+{
+  "frontend/src/App.tsx": "Main application component with themed background treatment applied to all authentication and loading states, routing between login, onboarding, matching, and chat room pages.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations including user profile management, chat room fetching with polling, message sending, and room creation with proper cache invalidation.",
+  "frontend/src/pages/OnboardingPage.tsx": "Onboarding form with glass card styling and warm shadow effects, collecting user profile data with validation before proceeding to matching.",
+  "frontend/src/pages/MatchingPage.tsx": "Matching screen with themed glass card, warm/cool accent highlights, and translucent info panels displaying waiting state and group structure information.",
+  "frontend/src/pages/ChatRoomPage.tsx": "Full-featured chat room with themed glass surfaces, backdrop blur effects, and warm/cool shadow accents on header, message container, and input areas.",
+  "frontend/src/components/AppLayout.tsx": "Shared layout wrapper with themed background and footer, providing consistent container spacing and Caffeine.ai attribution with proper UTM tracking.",
+  "frontend/src/components/MessageList.tsx": "Message display component with themed avatars (warm for users, cool blue for AI), distinct bubble styling using primary/secondary/accent colors, and appropriate shadow effects.",
+  "frontend/src/components/InactivityPrompt.tsx": "Alert dialog with glass card styling and warm shadow, prompting users after 2 hours of inactivity to join a new room or visit posts page.",
+  "frontend/src/index.css": "CSS entry point that imports global styles from parent index.css to ensure theme variables load correctly.",
+  "frontend/index.css": "Global stylesheet with OKLCH-based warm wave theme (cream/orange/peach with cool blue accents), including themed background layers and glass card utilities for consistent visual treatment across light and dark modes.",
+  "frontend/tailwind.config.js": "Tailwind configuration extending the warm wave design system with custom shadows (warm/cool), maintaining OKLCH color token mappings for the sunrise-inspired palette."
+}

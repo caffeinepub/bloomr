@@ -1,0 +1,115 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Warm wave gradient theme applied globally across the app",
+  "requirements": [
+    {
+      "id": "REQ-7",
+      "summary": "Apply a cohesive warm sunrise + cool wave visual theme across onboarding, matching, chat room, message list, and inactivity prompt UI.",
+      "acceptanceCriteria": [
+        "The app background and overall palette visually match the uploaded image style (warm cream/orange highlights with cool blue wave accents), without introducing a different unrelated color scheme.",
+        "OnboardingPage, MatchingPage, ChatRoomPage, MessageList, and InactivityPrompt all reflect the same theme via consistent colors, surfaces, and typography.",
+        "No user-facing text is changed to a non-English language."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/OnboardingPage.tsx",
+          "operation": "modify",
+          "description": "Adjust page-level layout and Card usage to sit legibly on the new themed background (e.g., themed surface/translucency classes, border/ring alignment), without changing any user-facing text."
+        },
+        {
+          "path": "frontend/src/pages/MatchingPage.tsx",
+          "operation": "modify",
+          "description": "Align Matching UI (Card, alerts, muted panels, and icon container) with updated theme tokens so warm/cool palette is consistent and readable."
+        },
+        {
+          "path": "frontend/src/pages/ChatRoomPage.tsx",
+          "operation": "modify",
+          "description": "Update chat room header/footer surfaces and main chat container styling to match the theme (card translucency, borders, and background layering) while keeping chat behavior unchanged."
+        },
+        {
+          "path": "frontend/src/components/MessageList.tsx",
+          "operation": "modify",
+          "description": "Retheme message bubbles, avatars, and AI badge styling to use the updated tokens (primary/secondary/muted/accent) for consistent warm/cool look and good contrast."
+        },
+        {
+          "path": "frontend/src/components/InactivityPrompt.tsx",
+          "operation": "modify",
+          "description": "Update AlertDialog content styling (surface, border, overlay feel) to match the global theme and remain readable over the themed background."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Update CSS variable design tokens and Tailwind theme mapping so light/dark modes remain accessible while matching the uploaded warm wave theme.",
+      "acceptanceCriteria": [
+        "In light mode, background/surfaces feel warm and airy; primary/accent colors reflect the warm/cool palette from the uploaded image.",
+        "In dark mode, text contrast remains readable and the palette is adapted (not simply inverted) while retaining the same brand feel.",
+        "Buttons, inputs, cards, alerts, and badges use the updated tokens (no obvious leftover default/purple-first palette clashes)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/index.css",
+          "operation": "modify",
+          "description": "Replace the existing OKLCH CSS variables (background/foreground/primary/secondary/accent/muted/card/border/input/ring and related tokens) with values tuned to the uploaded warm sunrise + blue wave palette; adjust both :root and .dark for accessible contrast."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Verify Tailwind color mappings continue to correctly reference the updated CSS variables for primary/secondary/accent/muted/background/card/border/ring (and any additional theme-driven utilities used in the app)."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Remove/adjust the login screen’s custom background gradient so the global theme treatment (from layout) is the single consistent source of background styling across states, keeping all user-facing text in English."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Add a reusable themed background treatment at the layout level so all pages inherit it without duplication, keeping foreground surfaces legible.",
+      "acceptanceCriteria": [
+        "All routes/pages share the same background treatment without needing per-page duplication.",
+        "Foreground content (forms, chat messages, dialogs) remains clearly legible on top of the themed background at common viewport sizes.",
+        "No changes are made to the immutable hook/component files listed in SYSTEM_CONTEXT."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/AppLayout.tsx",
+          "operation": "modify",
+          "description": "Implement the global themed background at the layout wrapper level (e.g., layered gradient/wave background with non-interactive background layers) and provide a consistent content surface stacking context for all pages."
+        },
+        {
+          "path": "frontend/index.css",
+          "operation": "modify",
+          "description": "Add/adjust global utility classes (via @layer base/components if needed) to support the layout-level themed background layers and consistent surface translucency/blur rules that do not require per-page duplication."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Add generated theme image assets under frontend/public/assets/generated and reference them directly from the frontend for subtle background layering without performance issues.",
+      "acceptanceCriteria": [
+        "Generated images are placed in frontend/public/assets/generated and are referenced directly by the frontend (not served via the backend).",
+        "The background image usage does not noticeably degrade UI performance (no janky scrolling in the chat view)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/theme-bg-waves.dim_1920x1080.png",
+          "operation": "create",
+          "description": "Add the generated background asset file for the warm wave theme."
+        },
+        {
+          "path": "frontend/public/assets/generated/theme-wave-overlay.dim_1920x1080.png",
+          "operation": "create",
+          "description": "Add the generated transparent wave overlay asset file for optional subtle texture layering."
+        },
+        {
+          "path": "frontend/src/components/AppLayout.tsx",
+          "operation": "modify",
+          "description": "Reference frontend/public/assets/generated/theme-bg-waves.dim_1920x1080.png and frontend/public/assets/generated/theme-wave-overlay.dim_1920x1080.png as non-distracting, performant background layers (e.g., fixed/cover, no heavy filters) so chat scrolling remains smooth."
+        }
+      ]
+    }
+  ]
+}

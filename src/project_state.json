@@ -1,0 +1,133 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "Enhance Bloomr (bloomr.world/posts) with an onboarding flow to collect user startup details, match users into balanced 6-person groups, host AI-facilitated group chat rooms, and re-match users into new rooms or redirect them to the posts homepage after inactivity.",
+  "architectural_notes": [
+    "Add user onboarding/profile data model (idea stage, sector, idea age, traction) tied to matching and chat prompts.",
+    "Chat rooms are 6-person groups: 1 user + 5 matched peers with experience-balance constraints.",
+    "Inactivity rule: if no activity for 2 hours, trigger notification flow; accept => rematch into new room, decline => redirect to /posts homepage."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Soft warm sunrise gradient with layered wave shapes background, inspired by the uploaded reference image (theme-bg-waves.dim_1920x1080.png)\n- Subtle wave texture overlay (transparent PNG) for optional layering (theme-wave-overlay.dim_1920x1080.png)",
+  "existing_features": [
+    {
+      "id": "feature-add-an-onboarding-flow-at-the-start-of-the-user-journey-to-collect-and-persist-name-startup-idea-stage-startup-sector-age-of-the-idea-and-traction-of-the-idea",
+      "title": "Add an onboarding flow at the start of the user journey to collect and persist: name, startup idea stage, startup sector, age of the idea, and traction of the idea.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-matching-system-that-after-onboarding-matches-the-user-with-exactly-5-other-users-2-more-experienced-2-less-experienced-and-1-of-similar-experience-just-right-using-the-collected-profile-fields-to-compute-an-experience-level",
+      "title": "Implement a matching system that, after onboarding, matches the user with exactly 5 other users: 2 more experienced, 2 less experienced, and 1 of similar experience (\"just right\"), using the collected profile fields to compute an experience level.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-6-person-chat-rooms-that-participants-can-enter-view-message-history-and-send-messages-store-chat-rooms-and-messages-in-the-motoko-backend",
+      "title": "Create 6-person chat rooms that participants can enter, view message history, and send messages; store chat rooms and messages in the Motoko backend.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-in-room-ai-agent-participant-that-posts-meaningful-structured-prompts-tailored-to-the-room-s-members-based-on-their-startup-ideas-stages-sectors-traction-and-the-conversation-state-prompts-must-cover-topics-like-current-bottleneck-and-what-they-wish-they-could-undo",
+      "title": "Add an in-room \"AI agent\" participant that posts meaningful, structured prompts tailored to the room’s members (based on their startup ideas/stages/sectors/traction) and the conversation state; prompts must cover topics like current bottleneck and what they wish they could undo.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-detect-when-a-chat-has-been-inactive-for-2-hours-then-notify-users-in-app-asking-whether-they-want-to-enter-a-new-chat-room-if-yes-create-a-new-room-with-5-new-people-if-no-redirect-the-user-to-https-www-bloomr-world-posts",
+      "title": "Detect when a chat has been inactive for 2 hours, then notify users in-app asking whether they want to enter a new chat room; if yes, create a new room with 5 new people; if no, redirect the user to https://www.bloomr.world/posts.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-coherent-distinct-visual-theme-and-apply-it-consistently-across-onboarding-matching-waiting-states-and-chat-ui-typography-spacing-color-palette-and-component-styling",
+      "title": "Create a coherent, distinct visual theme and apply it consistently across onboarding, matching/waiting states, and chat UI (typography, spacing, color palette, and component styling).",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-and-apply-a-global-visual-theme-based-on-the-uploaded-image-whatsapp-image-2026-01-11-at-5-02-17-pm-jpeg-soft-warm-sunrise-gradient-with-layered-wave-shapes-and-apply-it-consistently-across-onboarding-matching-chat-room-message-list-and-inactivity-prompt-ui",
+      "title": "Create and apply a global visual theme based on the uploaded image \"WhatsApp Image 2026-01-11 at 5.02.17 PM.jpeg\" (soft warm sunrise gradient with layered wave shapes), and apply it consistently across onboarding, matching, chat room, message list, and inactivity prompt UI.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-design-tokens-css-variables-and-tailwind-theme-usage-so-that-primary-secondary-accent-muted-background-card-border-ring-colors-align-with-the-uploaded-theme-and-ensure-both-light-and-dark-modes-remain-readable-and-accessible",
+      "title": "Update the design tokens (CSS variables) and Tailwind theme usage so that primary/secondary/accent/muted/background/card/border/ring colors align with the uploaded theme, and ensure both light and dark modes remain readable and accessible.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-reusable-themed-background-treatment-e-g-full-page-gradient-wave-background-at-the-layout-level-so-all-pages-inherit-it-and-adjust-content-surfaces-cards-chat-container-header-footer-to-sit-legibly-on-top-e-g-subtle-translucency-blur-or-softened-solid-surfaces",
+      "title": "Add a reusable themed background treatment (e.g., full-page gradient/wave background) at the layout level so all pages inherit it, and adjust content surfaces (cards, chat container, header/footer) to sit legibly on top (e.g., subtle translucency/blur or softened solid surfaces).",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-integrate-generated-theme-image-assets-as-static-files-under-frontend-public-assets-generated-and-use-them-in-the-ui-where-appropriate-e-g-as-a-non-distracting-background-image-layer",
+      "title": "Integrate generated theme image assets as static files under frontend/public/assets/generated and use them in the UI where appropriate (e.g., as a non-distracting background image layer).",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Add onboarding to collect user profile details (name, startup idea stage, sector, idea age, traction) at start of journey",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Implement matching system to group a user with 5 peers (2 more experienced, 2 less experienced, 1 similar experience)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Create 6-person chat rooms with an AI agent that prompts meaningful discussion based on members' startup ideas and bottlenecks",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Detect chat inactivity (2 hours) and send notifications asking users to join a new chatroom; if yes create new room with 5 new people, if no redirect to https://www.bloomr.world/posts",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Implement a coherent visual theme and apply it consistently across onboarding, matching/waiting states, and chat UI",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Bloomr",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

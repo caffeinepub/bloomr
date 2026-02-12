@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 0.75rem;
+        /* Warm sunrise palette with cool wave accents */
+        --background: 0.97 0.02 50;
+        --foreground: 0.25 0.03 30;
+        --card: 0.99 0.01 45 / 0.7;
+        --card-foreground: 0.25 0.03 30;
+        --popover: 0.99 0.01 45;
+        --popover-foreground: 0.25 0.03 30;
+        /* Primary: warm orange/coral */
+        --primary: 0.65 0.15 40;
+        --primary-foreground: 0.99 0.01 45;
+        /* Secondary: soft peach */
+        --secondary: 0.92 0.05 50;
+        --secondary-foreground: 0.30 0.03 35;
+        /* Muted: warm cream */
+        --muted: 0.94 0.03 55;
+        --muted-foreground: 0.50 0.04 40;
+        /* Accent: cool blue wave */
+        --accent: 0.70 0.12 230;
+        --accent-foreground: 0.99 0.01 45;
+        --destructive: 0.58 0.22 25;
+        --destructive-foreground: 0.99 0 0;
+        --border: 0.88 0.04 45;
+        --input: 0.90 0.03 50;
+        --ring: 0.65 0.15 40;
+        --chart-1: 0.65 0.15 40;
+        --chart-2: 0.70 0.12 230;
+        --chart-3: 0.75 0.10 60;
+        --chart-4: 0.68 0.14 200;
+        --chart-5: 0.72 0.11 280;
+        --sidebar: 0.97 0.02 50;
+        --sidebar-foreground: 0.25 0.03 30;
+        --sidebar-primary: 0.65 0.15 40;
+        --sidebar-primary-foreground: 0.99 0.01 45;
+        --sidebar-accent: 0.92 0.05 50;
+        --sidebar-accent-foreground: 0.30 0.03 35;
+        --sidebar-border: 0.88 0.04 45;
+        --sidebar-ring: 0.65 0.15 40;
+    }
+
+    .dark {
+        /* Dark mode: deeper tones while maintaining warm/cool balance */
+        --background: 0.18 0.03 35;
+        --foreground: 0.95 0.02 50;
+        --card: 0.22 0.04 35 / 0.7;
+        --card-foreground: 0.95 0.02 50;
+        --popover: 0.20 0.03 35;
+        --popover-foreground: 0.95 0.02 50;
+        /* Primary: brighter warm orange for dark mode */
+        --primary: 0.70 0.18 45;
+        --primary-foreground: 0.15 0.03 35;
+        /* Secondary: muted warm tone */
+        --secondary: 0.30 0.05 40;
+        --secondary-foreground: 0.95 0.02 50;
+        /* Muted: dark warm neutral */
+        --muted: 0.28 0.04 40;
+        --muted-foreground: 0.65 0.05 45;
+        /* Accent: brighter cool blue */
+        --accent: 0.65 0.15 230;
+        --accent-foreground: 0.95 0.02 50;
+        --destructive: 0.62 0.24 25;
+        --destructive-foreground: 0.98 0.01 50;
+        --border: 0.32 0.04 40;
+        --input: 0.30 0.04 40;
+        --ring: 0.70 0.18 45;
+        --chart-1: 0.70 0.18 45;
+        --chart-2: 0.65 0.15 230;
+        --chart-3: 0.75 0.12 60;
+        --chart-4: 0.68 0.16 200;
+        --chart-5: 0.72 0.13 280;
+        --sidebar: 0.20 0.03 35;
+        --sidebar-foreground: 0.95 0.02 50;
+        --sidebar-primary: 0.70 0.18 45;
+        --sidebar-primary-foreground: 0.15 0.03 35;
+        --sidebar-accent: 0.30 0.05 40;
+        --sidebar-accent-foreground: 0.95 0.02 50;
+        --sidebar-border: 0.32 0.04 40;
+        --sidebar-ring: 0.70 0.18 45;
+    }
+
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground;
+        font-feature-settings: "rlig" 1, "calt" 1;
+    }
+}
+
+@layer components {
+    .themed-bg {
+        position: relative;
+        background: oklch(var(--background));
+    }
+    
+    .themed-bg::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image: url('/assets/generated/theme-bg-waves.dim_1920x1080.png');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        opacity: 0.4;
+        z-index: 0;
+        pointer-events: none;
+    }
+    
+    .themed-bg::after {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image: url('/assets/generated/theme-wave-overlay.dim_1920x1080.png');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        opacity: 0.15;
+        z-index: 0;
+        pointer-events: none;
+    }
+    
+    .themed-content {
+        position: relative;
+        z-index: 1;
+    }
+    
+    .glass-card {
+        background: oklch(var(--card));
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid oklch(var(--border) / 0.5);
+    }
+}
+

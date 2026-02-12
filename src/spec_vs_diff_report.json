@@ -1,0 +1,47 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-12T16:30:24.394Z",
+  "summary": "The diff implements a warm wave theme via updated CSS variables/Tailwind tokens and applies a reusable background treatment (`themed-bg`) and glass-like surfaces across core pages/components. However, the required generated image assets are referenced but not added in the diff (no new files), so REQ-10 is not fully satisfied. Some unrelated UI additions (e.g., Caffeine.ai footer attribution) appear beyond the theme request.",
+  "missing_requirements": [
+    {
+      "id": "REQ-10",
+      "requirement": "Integrate generated theme image assets as static files under frontend/public/assets/generated and use them in the UI where appropriate.",
+      "reason": "The CSS references `/assets/generated/theme-bg-waves.dim_1920x1080.png` and `/assets/generated/theme-wave-overlay.dim_1920x1080.png`, but the diff shows no files added under `frontend/public/assets/generated` (no added files at all).",
+      "evidence": [
+        "frontend/index.css (references /assets/generated/theme-bg-waves.dim_1920x1080.png and /assets/generated/theme-wave-overlay.dim_1920x1080.png)",
+        "file-diff summary: ADDED FILES: none"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Added Caffeine.ai attribution footer with outbound link and UTM tracking.",
+      "reason": "BuildRequest focuses on applying a global warm wave gradient theme; it does not request new attribution/marketing footer content or external referral links.",
+      "evidence": [
+        "frontend/src/components/AppLayout.tsx"
+      ]
+    },
+    {
+      "description": "Introduced a custom unauthenticated 'Welcome to Bloomr' login screen with new marketing copy and a 'Get Started' button state machine.",
+      "reason": "The request is specifically a theme application; adding/altering the login screen flow and its copy is not explicitly requested (and reworking auth/integration is listed as a non-goal).",
+      "evidence": [
+        "frontend/src/App.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.68,
+  "changed_files": [
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/src/App.tsx",
+    "frontend/src/components/AppLayout.tsx",
+    "frontend/src/components/InactivityPrompt.tsx",
+    "frontend/src/components/MessageList.tsx",
+    "frontend/src/pages/ChatRoomPage.tsx",
+    "frontend/src/pages/MatchingPage.tsx",
+    "frontend/src/pages/OnboardingPage.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}
